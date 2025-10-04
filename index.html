@@ -1,59 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <title>Frontend Mentor | Tip calculator app</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="index.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <img src="./images/logo.svg" alt="logo" class="header__logo" />
+    </header>
+    <main class="main">
+      <div class="calculator">
+        <form class="form">
+          <div class="form__group">
+            <label for="bill" class="form__label">Bill</label>
+            <input
+              id="bill"
+              type="number"
+              class="form__input"
+              placeholder="0"
+            />
+          </div>
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Tip calculator app</title>
-  <link rel="stylesheet" href="style.css">
+          <div class="form__group">
+            <span class="form__label">Select Tip %</span>
+            <div class="tip-buttons">
+              <button class="btn tip-button" value="5">5%</button>
+              <button class="btn tip-button" value="10">10%</button>
+              <button class="btn tip-button" value="15">15%</button>
+              <button class="btn tip-button" value="25">25%</button>
+              <button class="btn tip-button" value="50">50%</button>
+              <input
+                type="number"
+                class="form__input form__input--custom-tip"
+                placeholder="Custom"
+              />
+            </div>
+          </div>
 
-  <style>
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+          <div class="form__group">
+            <div class="form__label-group">
+              <label for="people" class="form__label">Number of People</label>
+              <span class="form__error-message"></span>
+            </div>
+            <input
+              id="people"
+              type="number"
+              class="form__input"
+              placeholder="0"
+            />
+          </div>
+        </form>
 
-  <div class="container">
-    <div class="bill">
-      <p class="bill_value">Bill</p>
-      <input type="text"  class="input bill_val">
-    </div>
-    <div class="select__tip">
-      <p class="tip" >Select Tip %</p>
-      <div class="buttons">
-        <button class="btn">5%</button>
-        <button class="btn">10%</button>
-        <button class="btn">15%</button>
-        <button class="btn">25%</button>
-        <button class="btn">50%</button>
-        <input type="number" placeholder="Custom" class="btn custom_tip">
-
+        <div class="results">
+          <div class="results__group">
+            <div class="results__label">
+              <p class="results__label-main">Tip Amount</p>
+              <p class="results__label-sub">/ person</p>
+            </div>
+            <p class="results__amount" id="tip-amount">$0.00</p>
+          </div>
+          <div class="results__group">
+            <div class="results__label">
+              <p class="results__label-main">Total</p>
+              <p class="results__label-sub">/ person</p>
+            </div>
+            <p class="results__amount" id="total-per-person">$0.00</p>
+          </div>
+          <button class="btn btn--reset" disabled>Reset</button>
+        </div>
       </div>
-    </div>
-    <div class="number__people">
-      <p>Number Of Pepole</p>
-      <input type="text" class="input_people">
-    </div>
-    <div class="result">
-      <div class="tip_amout r">
-        <p>Total Tip</p>
-        <p class="tipText total_tip_value">$0.0</p>
-      </div>
-      <div class="total_tip r">
-        <p>Total <br> /Person</p>
-        <p class="tipText person_tip" >$0.0</p>
-      </div>
-      <button class="reset">Reset</button>
-    </div>
-  </div>
- 
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="https://www.frontendmentor.io/profile/Youssif94">Youssif94/a>.
-  </div>
-  <script src="index.js"></script>
-</body>
+    </main>
+  </body>
 </html>
